@@ -6,6 +6,7 @@ import {
   Lock,
   MapPin,
   ShieldAlert,
+  Sliders,
   Sparkles,
   Swords,
 } from 'lucide-react';
@@ -13,7 +14,17 @@ import { BracketSummaryItem, ProgressionGraph } from '../components/ProgressionG
 import { SpoilerBracket } from '../components/SpoilerBracket';
 import { completionistBrackets } from '../data/completionistBracketsData';
 import { arcaneTheme } from '../theme/arcaneTheme';
-import { BracketId, StepCategory } from '../types/chronicle';
+import {
+  BracketId,
+  PageId,
+  SetupProfileConfig,
+  StepCategory,
+} from '../types/chronicle';
+import {
+  computeSpellQueueWindow,
+  derivePvpSetupSummary,
+  deriveStepSetupAdaptations,
+} from '../utils/chronicleLogic';
 
 interface CompletionistGuidePageProps {
   activeBracket: BracketId;
@@ -29,6 +40,8 @@ interface CompletionistGuidePageProps {
     completed: number;
     percent: number;
   };
+  setupConfig: SetupProfileConfig;
+  onNavigatePage: (page: PageId) => void;
 }
 
 const CATEGORY_LABELS: Record<StepCategory, string> = {
@@ -42,6 +55,13 @@ const CATEGORY_LABELS: Record<StepCategory, string> = {
   audit: 'Audit',
 };
 
+const ADAPTATION_STYLES = {
+  cyan: 'border-[#38BDF8]/40 bg-[#38BDF8]/10 text-[#7DD3FC]',
+  violet: 'border-[#8B5CF6]/45 bg-[#8B5CF6]/15 text-[#C4B5FD]',
+  emerald: 'border-[#34D399]/40 bg-[#34D399]/10 text-[#6EE7B7]',
+  amber: 'border-amber-400/45 bg-amber-500/10 text-amber-200',
+} as const;
+
 export function CompletionistGuidePage({
   activeBracket,
   onSelectBracket,
@@ -52,6 +72,8 @@ export function CompletionistGuidePage({
   onReSealSpoiler,
   bracketSummaries,
   overallUnlockedStats,
+  setupConfig,
+  onNavigatePage,
 }: CompletionistGuidePageProps) {
   const currentBracket =
     completionistBrackets.find((b) => b.id === activeBracket) ?? completionistBrackets[0];
@@ -63,19 +85,57 @@ export function CompletionistGuidePage({
     completedStepIds.includes(s.id)
   ).length;
 
+  const sqw = computeSpellQueueWindow(setupConfig.pingMs);
+  const pvpSetupReadiness = derivePvpSetupSummary(setupConfig);
+
   return (
     <div className="space-y-8">
-      {/* Synced Progression Graph + Overall Checklist */}
       <ProgressionGraph
         bracketSummaries={bracketSummaries}
         overallUnlockedStats={overallUnlockedStats}
         activeBracketId={activeBracket}
         onSelectBracket={onSelectBracket}
         heading="Completionist Chronicle & Bracket Progress"
-        subheading="Check off steps below to update your overall completionist tracker across Overview and Completionist Guide."
+        subheading="Check off steps below to update your live milestones on Page 1 Overview."
       />
 
-      {/* 13 Clickable Level Bracket Tabs */}
+      <section className="rounded-xl border border-[#38BDF8]/30 bg-[#09132A]/90 px-5 py-3.5">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <Sliders className="h-4 w-4 text-[#38BDF8] shrink-0" aria-hidden="true" />
+            <span className="font-semibold text-[#F8FAFC]">Synced from Page 2 Setup:</span>
+            <span className={arcaneTheme.classes.badgeCyan}>
+              {setupConfig.controllerMode === 'gamepad'
+                ? 'GameSir Nova 2 Lite (Native UI)'
+                : 'Keyboard & Mouse'}
+            </span>
+            <span className={arcaneTheme.classes.badgeArcane}>
+              {setupConfig.pingMs}ms Ping (SQW {sqw}ms)
+            </span>
+            {setupConfig.useForeverQuestFilter && (
+              <span className={arcaneTheme.classes.badgeSilver}>ForeverQuestFilter</span>
+            )}
+            {setupConfig.useSpokenStorylines && (
+              <span className={arcaneTheme.classes.badgeSilver}>Spoken Storylines</span>
+            )}
+            {setupConfig.useForeverLootSparkles && (
+              <span className={arcaneTheme.classes.badgeSilver}>Loot Sparkles</span>
+            )}
+            {setupConfig.useManners && (
+              <span className={arcaneTheme.classes.badgeSilver}>Manners</span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigatePage('setup')}
+            className="self-start sm:self-auto text-xs font-semibold text-[#38BDF8] hover:text-[#7DD3FC] whitespace-nowrap shrink-0 transition-colors"
+          >
+            Edit in Setup Guide →
+          </button>
+        </div>
+      </section>
+
       <section className={`${arcaneTheme.classes.card} p-4 sm:p-5`}>
         <div
           role="tablist"
@@ -110,7 +170,6 @@ export function CompletionistGuidePage({
         </div>
       </section>
 
-      {/* Active Bracket Content (Lv. 1-5 open; Lv. 6-10+ behind Obsidian SpoilerBracket) */}
       <section aria-label={`${currentBracket.label} walkthrough`}>
         <SpoilerBracket
           bracketId={currentBracket.id}
@@ -122,7 +181,6 @@ export function CompletionistGuidePage({
           onReSeal={currentBracket.isSpoiler ? onReSealSpoiler : undefined}
         >
           <div className="space-y-6">
-            {/* Bracket Overview Header */}
             <div className={`${arcaneTheme.classes.arcaneCard} p-5 sm:p-6`}>
               <div className="flex flex-col gap-4 border-b border-slate-400/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -147,7 +205,7 @@ export function CompletionistGuidePage({
               {currentBracket.professionTargets.length > 0 && (
                 <div className="mt-4">
                   <h3 className="text-xs font-semibold text-[#FDE68A]">
-                    Bracket Profession & Future Prep Targets
+                    Bracket Profession &amp; Future Prep Targets
                   </h3>
                   <ul className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-3">
                     {currentBracket.professionTargets.map((target, idx) => (
@@ -163,11 +221,11 @@ export function CompletionistGuidePage({
               )}
             </div>
 
-            {/* Step-by-Step Checklist */}
             {currentBracket.steps.length > 0 ? (
               <div className="space-y-4">
                 {currentBracket.steps.map((step) => {
                   const checked = completedStepIds.includes(step.id);
+                  const setupAdaptations = deriveStepSetupAdaptations(step.id, setupConfig);
 
                   return (
                     <article
@@ -254,7 +312,6 @@ export function CompletionistGuidePage({
                         {step.loreNotes}
                       </p>
 
-                      {/* Instructions */}
                       <div className="mt-3.5 pl-9">
                         <ul className="space-y-1.5 text-sm leading-relaxed text-[#CBD5E1]">
                           {step.instructions.map((line, idx) => (
@@ -266,7 +323,22 @@ export function CompletionistGuidePage({
                         </ul>
                       </div>
 
-                      {/* Rewards / Warnings / Tips */}
+                      {setupAdaptations.length > 0 && (
+                        <div className="mt-3.5 space-y-2 pl-9">
+                          {setupAdaptations.map((adapt, aIdx) => (
+                            <div
+                              key={aIdx}
+                              className={`rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed ${ADAPTATION_STYLES[adapt.tone]}`}
+                            >
+                              <span className="font-mono font-bold mr-1.5">
+                                [{adapt.badge}]
+                              </span>
+                              <span className="text-[#F8FAFC]/95">{adapt.message}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
                       {(step.rewards || step.warnings || step.tipsAndTricks) && (
                         <div className="mt-4 space-y-2.5 pl-9">
                           {step.rewards && step.rewards.length > 0 && (
@@ -331,7 +403,6 @@ export function CompletionistGuidePage({
               </div>
             )}
 
-            {/* Priority 2: Retribution Paladin PvP Advisory */}
             <section className={`${arcaneTheme.classes.card} p-5 sm:p-6`}>
               <div className="flex flex-col gap-2 border-b border-slate-400/15 pb-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2.5">
@@ -368,6 +439,17 @@ export function CompletionistGuidePage({
                 <p className="text-sm leading-relaxed text-[#CBD5E1]">
                   {currentBracket.pvpAdvisory.summary}
                 </p>
+
+                <div className="rounded-lg border border-[#38BDF8]/30 bg-[#040814]/70 p-4">
+                  <h4 className="font-display text-xs font-semibold text-[#38BDF8]">
+                    Active Setup PvP Readiness (Synced from Page 2)
+                  </h4>
+                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#CBD5E1]">
+                    {pvpSetupReadiness.map((note, idx) => (
+                      <li key={idx}>• {note}</li>
+                    ))}
+                  </ul>
+                </div>
 
                 {currentBracket.pvpAdvisory.futurePowerSpikes.length > 0 && (
                   <div className="rounded-lg border border-slate-400/15 bg-[#09132A] p-4">

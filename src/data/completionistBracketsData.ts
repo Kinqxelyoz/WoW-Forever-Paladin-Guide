@@ -10,7 +10,7 @@ export const completionistBrackets: LevelBracket[] = [
     professionTargets: [
       'Apprentice Skinning (20–30+ skill before exit)',
       'Apprentice Mining (~35 Copper Ore & ~35 Rough Stone)',
-      'Food Prep: Keep 20+ Stringy Wolf Meat for Goldshire Cooking (+5% Kill XP Well Fed)',
+      'Bag Prep: Keep 20+ Stringy Wolf Meat (Goldshire Cooking +5% XP) & any Linen Cloth (First Aid)',
     ],
     pvpAdvisory: {
       levelRange: 'Lv. 1–5',
@@ -18,10 +18,10 @@ export const completionistBrackets: LevelBracket[] = [
       retPowerTier: 'Locked',
       shouldQueueNow: false,
       summary:
-        'Do NOT waste time looking for PvP at Lv. 1–5. You play on a US Normal PvE server and Battlegrounds do not open until Level 10 (10–19 Warsong Gulch). Focus 100% on securing Militia Warhammer, hoarding Copper/Stone for future Engineering/Blacksmithing, and practicing Seal + Judgement camera turns on your GameSir Nova 2 Lite.',
+        'Do NOT waste time looking for PvP at Lv. 1–5. You play on a US Normal PvE server and Battlegrounds do not open until Level 10 (10–19 Warsong Gulch). Focus 100% on securing Militia Warhammer, hoarding Copper/Stone/Linen, and practicing Seal + off-GCD Judgement camera turns on your GameSir Nova 2 Lite.',
       futurePowerSpikes: [
         'Lv. 16–19 (Warsong Gulch): Strong once Holy Strike (Lv 6), Hammer of Justice (Lv 8), BoP/Lay on Hands (Lv 10), and a blue 2H weapon come online.',
-        "Lv. 20–29 (WSG + Arathi Basin): Major Spike! Consecration + Kings + Exorcism baseline at 20, Verigan's Fist, Pursuit of Justice (+15% speed), and Seal of Command.",
+        'Lv. 20–29 (WSG + Arathi Basin): Major spike with baseline Consecration, Exorcism, Blessing of Kings, Pursuit of Justice (+15% speed), and Seal of Command.',
         'Lv. 30–60 (Darkspear Islands 15v15 + AB + WSG): Peak skirmish burst with Repentance (Lv 30), Divine Shield (Lv 34), Unsealed Wrath Seal-Twisting (Lv 40), and instant Hammer of Wrath (Lv 44).',
       ],
     },
@@ -37,12 +37,12 @@ export const completionistBrackets: LevelBracket[] = [
           'Kinqxelyoz stands before Northshire Abbey—calm, broad-shouldered, and composed—ready to swear service to Stormwind.',
         instructions: [
           'Verify Human Paladin appearance matches Kinqxelyoz canon (handsome, strong build).',
-          'Activate Devotion Aura and verify Seal of Righteousness + Holy Light are on your Native Gamepad crossbar (all 3 are available at Lv 1 in Forever).',
-          'Run console CVars from Page 2: /console SpellQueueWindow 250, /console outlineModeShowLootEffectWhenDisabled 1, /console graphicsOutlineMode 0.',
-          'Check ForeverQuestTint (/fqt) so WoW: Forever quests glow teal, and confirm Spoken voice lines play clearly.',
+          'Activate Devotion Aura and place Seal of Righteousness + Holy Light on your Native Gamepad crossbar (all 3 are available at Lv 1 in Forever).',
+          'Run Page 2 console commands: /console SpellQueueWindow 250, /console nameplateMaxDistance 41, /console outlineModeShowLootEffectWhenDisabled 1, /console graphicsOutlineMode 0.',
+          'Check ForeverQuestTint (/fqt) so WoW: Forever quests glow teal, confirm Spoken audio plays cleanly, and enable Built-in Swing Timer & Cooldown Manager in Options -> Advanced Options.',
         ],
         tipsAndTricks: [
-          'Right-click/Loot everything in Forever—even gray items fund early Skinning/Mining training and Lv 4 spells.',
+          'Loot everything in Forever—gray vendor trash funds early Skinning/Mining training, Lv 4 spells, and an early 6-slot bag.',
         ],
       },
       {
@@ -78,17 +78,17 @@ export const completionistBrackets: LevelBracket[] = [
           'Frontier survival begins with the hunt. Before charging kobold camps, Kinqxelyoz learns to harvest pelts and rations cleanly.',
         instructions: [
           'Walk northwest of the Abbey to Eagan Peltskinner (48.9, 40.1), turn in [Eagan Peltskinner], and accept [Wolves Across the Border].',
-          'Walk right beside him to Riley Peltskinner (47.0, 39.8) — the Junior Skinning Trainer in Northshire — train Apprentice Skinning (10c) and buy a Skinning Knife.',
-          'Hunt Young Wolves and Timber Wolves north/west of the Abbey until you gather 8 Tough Wolf Meat AND skin every corpse (plus looted corpses left by other players!).',
-          'Continue hunting/skinning briefly until you hold at least 20 Stringy Wolf Meat in your bags for Goldshire Cooking.',
+          'Walk right beside him to Riley Peltskinner (47.0, 39.8) — the Junior Skinning Trainer in Northshire (1–75) — train Apprentice Skinning (10c) and buy a Skinning Knife.',
+          'Hunt Young Wolves and Timber Wolves north/west of the Abbey until you gather 8 Tough Wolf Meat AND skin every corpse (including already-looted wolf corpses left by nearby players!).',
+          'Keep hunting/skinning briefly until you hold at least 20 Stringy Wolf Meat in your bags for Goldshire Cooking.',
           'Turn in [Wolves Across the Border] to Eagan Peltskinner.',
         ],
         rewards: [
-          'Choice of Wolfskin Bracers (Leather) or Soft Fur-lined Shoes (Cloth) — pick Bracers/armor upgrade',
+          'Choice of Wolfskin Bracers (Leather) or Soft Fur-lined Shoes (Cloth) — pick Wolfskin Bracers',
         ],
         warnings: [
-          'Do NOT vendor Stringy Wolf Meat! Cooked wolf meat activates Well Fed (+5% XP from kills) in Goldshire.',
-          'Note: Riley Peltskinner is in Northshire (cap 75); Helene Peltskinner is the full trainer in Goldshire (46.2, 62.2).',
+          'Do NOT vendor Stringy Wolf Meat! Cooked wolf meat activates Well Fed (+5% XP from kills) once you train Cooking in Goldshire.',
+          'Riley Peltskinner caps at 75 Skinning; Helene Peltskinner in Goldshire (46.2, 62.2) handles full 1–300 training later.',
         ],
       },
       {
@@ -110,7 +110,7 @@ export const completionistBrackets: LevelBracket[] = [
           'Keep any [Stolen Book] items that drop passively, though do not farm them until accepting Rascally Rodents.',
         ],
         warnings: [
-          "MISSABLE ALERT: Never sell quest-starting items! Brother Paxton's chain leads to a free bag in Goldshire and the rare Northshire Hammer.",
+          "MISSABLE ALERT: Never sell quest-starting items! Brother Paxton's chain leads to a free bag and the rare Northshire Hammer later.",
         ],
       },
       {
@@ -126,14 +126,14 @@ export const completionistBrackets: LevelBracket[] = [
         loreNotes:
           "Brother Sammuel welcomes Kinqxelyoz into the Paladin discipline while Brother Paxton entrusts him with recovering the Abbey's scattered wisdom.",
         instructions: [
-          'Sell gray trash to Godric Rothgar (47.7, 41.4) outside the Abbey.',
+          'Sell gray trash ONLY (keep Stringy Wolf Meat!) to Godric Rothgar (47.7, 41.4) outside the Abbey.',
           'Inside the Abbey Library (49.6, 40.4): Turn in [Nibbled-On Book] to Brother Paxton and accept [Book Inventory].',
           'Speak to his assistant Daniel standing right beside him (49.5, 40.7) to turn in [Book Inventory], then return to Brother Paxton and accept [Rascally Rodents] (Collect 8 Stolen Books).',
           'South Wing (50.4, 42.1): Turn in [Consecrated Letter] to Brother Sammuel (Paladin Trainer).',
           'Main Hall (48.9, 41.6): Turn in [Kobold Camp Cleanup] to Marshal McBride and accept [Investigate Echo Ridge] (10 Kobold Workers).',
         ],
         tipsAndTricks: [
-          'Spot Nancy Songflower (Junior Herbalism Trainer, 52.4, 43.8) east of the Abbey if curious, but save your 2nd Primary Profession slot for Mining next!',
+          'Nancy Songflower (Junior Herbalism Trainer, 52.4, 43.8) stands east of the Abbey if curious, but save your 2nd Primary Profession slot for Mining next!',
         ],
       },
       {
@@ -150,7 +150,7 @@ export const completionistBrackets: LevelBracket[] = [
         instructions: [
           'Head north up the slope (48.8, 33.8) to slay 10 Kobold Workers for [Investigate Echo Ridge] while looting 8 [Stolen Book]s from Northshire kobolds for [Rascally Rodents].',
           'Return to Northshire Abbey:',
-          '1) Turn in [Rascally Rodents] to Brother Paxton (49.6, 40.4). Reward Tip: Choose [Mining for Dummies] (+2 Mining skill manual) unless you prefer to vendor it—either way, train full Apprentice Mining at Step 7!',
+          '1) Turn in [Rascally Rodents] to Brother Paxton (49.6, 40.4). Reward Tip: Pick [Mining for Dummies] (+2 Mining skill up to 15) — hold it in your bag until AFTER training Apprentice Mining at Step 7 so you jump from 1 -> 3 for free!',
           '2) Accept [Mining Consultant] from Brother Paxton (sends you to Kelsey Fargo outside Echo Ridge Mine).',
           '3) Turn in [Investigate Echo Ridge] to Marshal McBride and accept [Skirmish at Echo Ridge] (12 Kobold Laborers).',
         ],
@@ -158,7 +158,7 @@ export const completionistBrackets: LevelBracket[] = [
       {
         id: 'nv-07-vineyards-lv4-spike',
         order: 6,
-        title: 'Northshire Vineyards Loop & Level 4 Judgement Spike',
+        title: 'Northshire Vineyards Loop & Level 4 Off-GCD Judgement Spike',
         category: 'quest',
         zone: 'Northshire Vineyards',
         coordinates: '50.7, 39.4 -> 53.5, 50.0 -> 57.3, 47.9',
@@ -170,35 +170,39 @@ export const completionistBrackets: LevelBracket[] = [
           'Outside the Abbey, accept [Brotherhood of Thieves] (12 Red Burlap Bandanas) and [Milly Osworth] from Deputy Willem (48.2, 42.9).',
           "Walk to Milly Osworth (50.7, 39.4), turn in [Milly Osworth], and accept [Milly's Harvest] (Loot 8 Milly's Harvest crates).",
           'Cross the bridge southeast into Northshire Vineyards (53.5, 50.0). Slay Defias Thugs for 12 Red Burlap Bandanas while collecting 8 Harvest Crates (restored sparkles make crates easy to spot!).',
-          'LEVEL 4 CHECKPOINT: As soon as you hit Lv 4, visit Brother Sammuel (50.4, 42.1) to train [Judgement] and [Blessing of Might]! Keep Seal of Righteousness active and press Judgement on cooldown (it does NOT consume your Seal).',
+          'LEVEL 4 CHECKPOINT: As soon as you hit Lv 4, visit Brother Sammuel (50.4, 42.1) to train [Judgement] and [Blessing of Might]! Judgement is OFF the GCD and does NOT consume Seal of Righteousness—cast it on cooldown!',
           "Turn in [Milly's Harvest] to Milly Osworth -> Accept [Grape Manifest].",
-          'Inside the Abbey Bell Tower (49.5, 41.5): Turn in [Grape Manifest] to Brother Neals -> Pick [Latched Belt] (Mail Waist).',
+          'Inside the Abbey Bell Tower (49.5, 41.5): Turn in [Grape Manifest] to Brother Neals -> Pick [Latched Belt] (38 Armor Mail Waist).',
           'Turn in [Brotherhood of Thieves] to Deputy Willem -> Pick [Militia Warhammer] (2.90 speed 2H Mace — equip immediately!) and accept [Bounty on Garrick Padfoot].',
-          "Return to the shack at (57.3, 47.9), pull Garrick Padfoot clean away from nearby Defias Thugs, slay him, loot Garrick's Head, and turn in to Deputy Willem for [Layered Tunic] or [Ensign Cloak].",
+          "Return to the shack at (57.3, 47.9), pull Garrick Padfoot clean away from nearby Defias Thugs, slay him, loot Garrick's Head, and turn in to Deputy Willem for [Layered Tunic] (54 Armor Chest upgrade) or [Ensign Cloak].",
         ],
-        rewards: ['Militia Warhammer (2H Mace)', 'Latched Belt (Mail Waist)', 'Layered Tunic / Ensign Cloak'],
+        rewards: ['Militia Warhammer (2H Mace)', 'Latched Belt (Mail Waist)', 'Layered Tunic (or Ensign Cloak)'],
+        warnings: [
+          'Save ANY [Linen Cloth] looted from Defias Thugs in Northshire Vineyards—do NOT vendor it! You need Linen Cloth for First Aid once reaching Goldshire.',
+        ],
         tipsAndTricks: [
-          'Wait on entering Echo Ridge Mine until AFTER getting Militia Warhammer + Lv 4 Judgement—you will crush the mine easily.',
+          'Always clear the Vineyards + secure Militia Warhammer + Lv 4 Judgement BEFORE entering Echo Ridge Mine.',
         ],
       },
       {
         id: 'nv-08-profession-mining-elite',
         order: 7,
-        title: 'PROFESSION STOP #2: Mining & Elite Shinyfinder Narf',
+        title: 'PROFESSION STOP #2: Mining, Rare Gug Fatcandle & Elite Shinyfinder Narf',
         category: 'elite-warning',
         zone: 'Echo Ridge Mine',
         coordinates: '47.2, 32.2',
-        npc: 'Kelsey Fargo & Shinyfinder Narf (Lv 3 Elite)',
+        npc: 'Kelsey Fargo, Shinyfinder Narf (Lv 3 Elite), Gug Fatcandle (Lv 5 Rare)',
         questLevel: 4,
         isNewInForever: true,
         loreNotes:
           'Deep in Echo Ridge, a cunning elite kobold hoards illustrated Abbey tomes beside gleaming veins of Stormwind copper.',
         instructions: [
-          'Run north to the Echo Ridge Mine entrance (47.2, 32.2) and turn in [Mining Consultant] to Kelsey Fargo.',
-          'PROFESSION STOP: Train Apprentice Mining from Kelsey Fargo (10c), buy a Mining Pick, and toggle Find Minerals ON.',
+          'Run north to Echo Ridge Mine entrance (47.2, 32.2) and turn in [Mining Consultant] to Kelsey Fargo.',
+          'PROFESSION STOP: Train Apprentice Mining from Kelsey Fargo (10c), buy a Mining Pick, use your [Mining for Dummies] manual (Mining jumps 1 -> 3!), and toggle Find Minerals ON.',
           'Accept [The Big Picture] (Elite) from Kelsey Fargo.',
           'Enter Echo Ridge Mine: Mine every Copper Vein you see AND slay 12 Kobold Laborers for [Skirmish at Echo Ridge].',
-          'ELITE ENCOUNTER: Locate Shinyfinder Narf (Lv 3 Elite) in the mine side-cavern. Clear flanking Kobold Laborers first. At Lv 4-5 with Militia Warhammer + Judgement + Blessing of Might + Holy Light, you can solo him—or group up cleanly (Forever hotfixed Sack of "Picture" Books so ALL party members can loot it!).',
+          'ELITE ENCOUNTER: Locate Shinyfinder Narf (Lv 3 Elite) in the right side-cavern. Clear flanking Kobold Laborers first. At Lv 4-5 with Militia Warhammer + off-GCD Judgement + Blessing of Might + Holy Light, you can solo him—or group up cleanly (Forever hotfixed Sack of "Picture" Books so ALL party members can loot it!).',
+          'RARE ALERT: Keep RareScanner ears open inside Echo Ridge Mine for Gug Fatcandle (Lv 5 Rare Kobold)—if spawned, clear adds and slay him for bonus uncommon loot/silver.',
           'Before leaving Echo Ridge, farm Copper Veins until you hold ~35 Copper Ore and ~35 Rough Stone in your bags.',
         ],
         warnings: [
@@ -208,28 +212,30 @@ export const completionistBrackets: LevelBracket[] = [
       {
         id: 'nv-09-finale-breadcrumbs-audit',
         order: 8,
-        title: 'Northshire Finale, Breadcrumbs & Pre-Exit Completionist Audit',
+        title: 'Northshire Finale, Gate Breadcrumbs & Pre-Exit Audit',
         category: 'breadcrumb',
-        zone: 'Northshire Abbey -> Valley Gate',
-        coordinates: '48.9, 41.6 -> 51.2, 40.8',
-        npc: 'Marshal McBride, Tordrin Sternblade, Deputy Willem',
+        zone: 'Northshire Abbey -> Valley Exit Gate',
+        coordinates: '48.9, 41.6 -> 48.3, 51.6',
+        npc: 'Marshal McBride, Deputy Willem, Tordrin Sternblade, Brother Danil',
         questLevel: 5,
         isNewInForever: true,
         loreNotes:
           "With Echo Ridge pacified and Garrick Padfoot defeated, Northshire Abbey dispatches Kinqxelyoz to Marshal Dughan in Goldshire—and introduces him to Azeroth's wilderness survivalists.",
         instructions: [
-          'Return to Marshal McBride (48.9, 41.6): Turn in [Skirmish at Echo Ridge] and [The Big Picture] (+1 silver, +Stormwind rep!).',
+          'Optional Bag Stop: Check Brother Danil (47.6, 41.6) outside the Abbey—if you have ~8–10+ silver, you can grab a 6-slot Small Brown Pouch (5s) while keeping 3–5s for Goldshire professions.',
+          'Return to Marshal McBride (48.9, 41.6): Turn in [Skirmish at Echo Ridge] and [The Big Picture] (+1 silver, +100 Stormwind rep!).',
           'Accept ALL 3 follow-up breadcrumbs from Marshal McBride:',
-          '  1) [Follow That Kobold!] -> Walk behind the Abbey to Tordrin Sternblade (51.2, 40.8), turn in, and accept [Shhh! We\'re Hunting Kobolds].',
+          '  1) [Follow That Kobold!] (Lv 5 — sends you to Tordrin Sternblade along the southern exit gate road).',
           '  2) [Report to Goldshire] (Marshal Dughan breadcrumb).',
-          '  3) [The Adventurer] (leads to Sam Sarsaparilla outside Goldshire at 44.9, 63.4 -> unlocks Camping 101 at Lv 6 / req Lv 4!).',
-          "Follow 6 Kobold Tracks along the path east/south of the Abbey to advance [Shhh! We're Hunting Kobolds] before leaving the valley.",
+          '  3) [The Adventurer] (Req Lv 4 — sends you to Sam Sarsaparilla outside Goldshire at 44.9, 63.4 -> unlocks Camping 101!).',
           'Speak to Deputy Willem (48.2, 42.9): Accept [Rest and Relaxation] (Innkeeper Farley breadcrumb).',
+          'Walk south toward the Northshire Exit Gate (~48.3, 51.6): Turn in [Follow That Kobold!] to Tordrin Sternblade and accept [Shhh! We\'re Hunting Kobolds] (Lv 6).',
+          'Step just outside the exit gate along the road south to click the single [Kobold Tracks] object on the ground to complete [Shhh! We\'re Hunting Kobolds] objective (turns in to Marshal Dughan in Goldshire!).',
         ],
-        rewards: ['Outfitter Boots (Mail Feet from Skirmish at Echo Ridge)', '1 Silver (from The Big Picture)'],
+        rewards: ['Outfitter Boots (64 Armor Mail Feet from Skirmish at Echo Ridge)', '1 Silver (from The Big Picture)'],
         warnings: [
           'DATABASE ANOMALY WARNING: Ignore "Wabbit Pelts" / "Waskily Wabbits!" (Jon LeCraft) if a tracker lists them—those are GM/Designer Island entries, not real Northshire quests.',
-          "PRE-EXIT AUDIT CHECKLIST before stepping out the Abbey Gate at Lv 5: (1) Skinning 20-30+ (2) 20+ Stringy Wolf Meat (3) ~35 Copper Ore & ~35 Rough Stone (4) Rest and Relaxation + Report to Goldshire + The Adventurer + Shhh! We're Hunting Kobolds in Quest Log.",
+          "PRE-EXIT AUDIT CHECKLIST at Lv 5: (1) Skinning 20–30+ (2) 20+ Stringy Wolf Meat (3) Any Linen Cloth saved (4) ~35 Copper Ore & ~35 Rough Stone (5) Rest and Relaxation + Report to Goldshire + The Adventurer + Shhh! We're Hunting Kobolds (completed tracks!) in Quest Log.",
         ],
       },
     ],
@@ -237,27 +243,27 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-6-10',
     label: 'Lv. 6–10',
-    zoneFocus: 'Goldshire, Elwynn Forest & Dun Morogh Loop',
+    zoneFocus: 'Goldshire, Elwynn Forest & Early Alliance Frontier',
     isSpoiler: true,
     spoilerTeaser:
-      'Spoiler Sealed: Unlocks when Kinqxelyoz reaches Lv. 5 at the Northshire Gate (includes Camping 101, Rare Books / Northshire Hammer, Hogger & Holy Strike power spike).',
-    professionTargets: ['Cooking + First Aid + Camping 101', 'Skinning 50+ / Mining 65+'],
+      'Spoiler Sealed: Unlocks once Kinqxelyoz reaches Level 5 at the Northshire Exit Gate.',
+    professionTargets: [],
     steps: [],
     pvpAdvisory: {
       levelRange: 'Lv. 6–10',
-      unlockedBGs: ['Warsong Gulch unlocks at Lv. 10 (10–19 bracket)'],
+      unlockedBGs: ['Warsong Gulch unlocks at Lv. 10'],
       retPowerTier: 'Developing',
       shouldQueueNow: false,
-      summary: 'Spoiler-sealed PvP roadmap for Lv. 10 entry.',
+      summary: 'Spoiler-sealed PvP roadmap.',
       futurePowerSpikes: [],
     },
   },
   {
     id: 'lv-11-15',
     label: 'Lv. 11–15',
-    zoneFocus: 'Westfall, Darkshore & Loch Modan Rotation',
+    zoneFocus: 'Early Contested & Alliance Zone Rotation',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 10.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 11–15 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -272,9 +278,9 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-16-20',
     label: 'Lv. 16–20',
-    zoneFocus: "Redridge Mountains, Deadmines & Verigan's Fist",
+    zoneFocus: 'Late Low-Level Zones & First Dungeon Milestone',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 15.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 16–20 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -289,9 +295,9 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-21-25',
     label: 'Lv. 21–25',
-    zoneFocus: 'Ashenvale, Wetlands & Early Forever Dungeons',
+    zoneFocus: 'Mid-Low Frontier & Early Group Content',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 20.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 21–25 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -306,9 +312,9 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-26-30',
     label: 'Lv. 26–30',
-    zoneFocus: 'Duskwood, Thousand Needles & Repentance Unlock',
+    zoneFocus: 'Shadowed Heartland & Mid-Tier Progression',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 25.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 26–30 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -323,9 +329,9 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-31-35',
     label: 'Lv. 31–35',
-    zoneFocus: 'Stranglethorn North, Desolace & Darkspear Islands BG',
+    zoneFocus: 'Mid-Game Contested Crossroads & BG Expansion',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 30.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 31–35 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -340,9 +346,9 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-36-40',
     label: 'Lv. 36–40',
-    zoneFocus: 'The Riverglades Frontier, Scarlet Monastery & Warhorse',
+    zoneFocus: 'High-Mid Frontier, Warhorse & Capstone Unlock',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 35.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 36–40 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -357,9 +363,9 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-41-45',
     label: 'Lv. 41–45',
-    zoneFocus: 'Badlands, Swamp of Sorrows & Unsealed Wrath',
+    zoneFocus: 'Upper-Mid Frontier & Late-40s Transition',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 40.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 41–45 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -374,9 +380,9 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-46-50',
     label: 'Lv. 46–50',
-    zoneFocus: "Tanaris, Feralas, Hinterlands & Shen'dralas",
+    zoneFocus: 'Late-Game Expedition & Artisan Preparation',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 45.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 46–50 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -391,9 +397,9 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-51-55',
     label: 'Lv. 51–55',
-    zoneFocus: "Un'Goro Crater, Felwood, Searing Gorge & Mount Hyjal",
+    zoneFocus: 'High-Level Frontier & Pre-Endgame Dungeons',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 50.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 51–55 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -408,9 +414,9 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-56-60',
     label: 'Lv. 56–60',
-    zoneFocus: 'Plaguelands, Blackrock Depths & Charger Questline',
+    zoneFocus: 'Level 60 Cap Approach & Attunement Circuit',
     isSpoiler: true,
-    spoilerTeaser: 'Spoiler Sealed: Unlocks at Lv. 55.',
+    spoilerTeaser: 'Spoiler Sealed: Unlocks when Kinqxelyoz enters the Level 56–60 tier.',
     professionTargets: [],
     steps: [],
     pvpAdvisory: {
@@ -425,7 +431,7 @@ export const completionistBrackets: LevelBracket[] = [
   {
     id: 'lv-60-endgame',
     label: 'Lv. 60+ End Game',
-    zoneFocus: "Onyxia's Lair, Barrow Deeps, Hyjal Summit & Rank 14",
+    zoneFocus: 'Level 60 Endgame Raids, Legacy Maxing & Rank 14',
     isSpoiler: true,
     spoilerTeaser: 'Spoiler Sealed: End-Game Completionist & Legacy Progression.',
     professionTargets: [],

@@ -101,6 +101,6 @@ test('addon priority hierarchy Questie > OneForAll > RareScanner is enforced', (
   assert.ok(oneForAll?.addonName.includes('OneForAll'));
   assert.ok(rareScanner?.addonName.includes('RareScanner'));
 
-  const filtered = filterAddonConfigs(installedAddonConfigs, 'Combat & UI', 'Narcissus');
+  const filtered = filterAddonConfigs(installedAddonConfigs, 'Lore & Immersion', 'Narcissus');
   assert.equal(filtered.length, 1);
 });

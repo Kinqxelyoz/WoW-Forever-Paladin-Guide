@@ -25,6 +25,40 @@ export type StepCategory =
   | 'breadcrumb'
   | 'audit';
 
+export type ControllerMode = 'gamepad' | 'keyboard';
+export type SealTrackerChoice = 'seal-cooldowns' | 'unsealed-wrath' | 'built-in-only';
+
+export interface SetupProfileConfig {
+  controllerMode: ControllerMode;
+  pingMs: number;
+  useForeverQuestFilter: boolean;
+  useSpokenStorylines: boolean;
+  useForeverLootSparkles: boolean;
+  useManners: boolean;
+  sealTracker: SealTrackerChoice;
+}
+
+export interface DynamicStepAdaptation {
+  badge: string;
+  tone: 'cyan' | 'violet' | 'emerald' | 'amber';
+  message: string;
+}
+
+export interface OverviewMilestone {
+  id: string;
+  label: string;
+  achieved: boolean;
+}
+
+export interface OverviewCompletionFeed {
+  nextStepOrder: number | null;
+  nextStepTitle: string | null;
+  nextStepId: string | null;
+  isCurrentBracketComplete: boolean;
+  milestones: OverviewMilestone[];
+  activeEssentialAddonsCount: number;
+}
+
 export interface CharacterProfile {
   appName: string;
   gameTitle: string;
@@ -51,6 +85,14 @@ export interface CharacterProfile {
   };
 }
 
+export interface GamepadMappingRow {
+  id: string;
+  physicalInput: string;
+  layer: string;
+  binding: string;
+  notes: string;
+}
+
 export interface ConsoleCommandItem {
   id: string;
   title: string;
@@ -74,6 +116,15 @@ export interface MacroTier {
   macros: MacroEntry[];
 }
 
+export interface AddonTooltipGuide {
+  id: string;
+  pillLabel: string;
+  kind: 'settings' | 'tips' | 'anti-overlap';
+  title: string;
+  slashCommands?: string[];
+  bullets: string[];
+}
+
 export interface AddonConfigEntry {
   addonName: string;
   status: 'enabled' | 'disabled' | 'recommended-add';
@@ -81,11 +132,19 @@ export interface AddonConfigEntry {
     | 'Navigation & Quests'
     | 'Combat & UI'
     | 'Lore & Immersion'
-    | 'Economy & Loot'
-    | 'Diagnostics & Utilities';
+    | 'Economy & Loot';
   priorityRank?: 1 | 2 | 3;
+  installTiming?: string;
+  whyEssential?: string;
   overlapsWith: string[];
   settingsInstructions: string[];
+  tooltipGuides?: AddonTooltipGuide[];
+}
+
+export interface AddonSkipRule {
+  skipName: string;
+  alreadyCoveredBy: string;
+  reason: string;
 }
 
 export interface LoreTermEntry {
@@ -153,29 +212,4 @@ export interface LevelBracket {
   professionTargets: string[];
   steps: GuideStep[];
   pvpAdvisory: PvPBracketAdvisory;
-}
-
-export interface GamepadMappingRow {
-  id: string;
-  physicalInput: string;
-  layer: 'Base (Locked Native)' | 'L2 (Left Trigger)' | 'R2 (Right Trigger)' | 'L2 + R2 (Dual)' | 'L4 / R4 Back Paddles';
-  binding: string;
-  notes: string;
-}
-
-export interface ChronicleProgressState {
-  completedStepIds: string[];
-  revealedBrackets: BracketId[];
-  activePage: PageId;
-  activeBracket: BracketId;
-}
-
-export interface BracketProgressStats {
-  bracketId: BracketId;
-  label: string;
-  completed: number;
-  total: number;
-  percentage: number;
-  isComplete: boolean;
-  isRevealed: boolean;
 }

@@ -35,11 +35,11 @@ export function SpoilerBracket({
         </div>
 
         <p className="mt-4 text-xs font-mono text-[#8B5CF6]">
-          Obsidian Arcane Spoiler Seal · {bracketLabel}
+          Obsidian Arcane Spoiler Seal
         </p>
 
         <h3 className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">
-          {zoneFocus}
+          {bracketLabel} — Future Chronicle Sealed
         </h3>
 
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#CBD5E1]">
@@ -56,7 +56,7 @@ export function SpoilerBracket({
             <span>Unlock {bracketLabel} Spoiler Bracket</span>
           </button>
           <span className="text-xs text-[#94A3B8]">
-            Unlocked brackets persist automatically in your browser.
+            Keep sealed until Kinqxelyoz reaches {bracketLabel}. Unlocked brackets persist in your browser.
           </span>
         </div>
       </div>
@@ -68,7 +68,7 @@ export function SpoilerBracket({
       {onReSeal && (
         <div className="mb-4 flex items-center justify-between gap-4 rounded-lg border border-[#8B5CF6]/30 bg-[#02040A] px-4 py-2.5 text-xs">
           <span className="text-[#CBD5E1]">
-            Spoiler Seal Unlocked for <strong className="text-[#F8FAFC]">{bracketLabel}</strong>
+            Spoiler Seal Unlocked for <strong className="text-[#F8FAFC]">{bracketLabel}</strong> ({zoneFocus})
           </span>
           <button
             type="button"

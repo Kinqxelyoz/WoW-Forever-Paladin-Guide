@@ -1,12 +1,48 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BracketId, PageId } from '../types/chronicle';
 import { completionistBrackets } from '../data/completionistBracketsData';
+import { BracketId, PageId, SetupProfileConfig } from '../types/chronicle';
+import {
+  computeOverviewCompletionFeed,
+  DEFAULT_SETUP_CONFIG,
+} from '../utils/chronicleLogic';
 
 const STORAGE_KEY = 'kinqxelyoz_chronicle_state_v1';
 
 interface PersistedState {
   completedStepIds: string[];
   revealedSpoilers: BracketId[];
+  setupConfig: SetupProfileConfig;
+}
+
+function sanitizeSetupConfig(raw?: Partial<SetupProfileConfig>): SetupProfileConfig {
+  return {
+    controllerMode:
+      raw?.controllerMode === 'keyboard' ? 'keyboard' : DEFAULT_SETUP_CONFIG.controllerMode,
+    pingMs:
+      typeof raw?.pingMs === 'number' && Number.isFinite(raw.pingMs)
+        ? Math.max(20, Math.min(350, Math.round(raw.pingMs)))
+        : DEFAULT_SETUP_CONFIG.pingMs,
+    useForeverQuestFilter:
+      typeof raw?.useForeverQuestFilter === 'boolean'
+        ? raw.useForeverQuestFilter
+        : DEFAULT_SETUP_CONFIG.useForeverQuestFilter,
+    useSpokenStorylines:
+      typeof raw?.useSpokenStorylines === 'boolean'
+        ? raw.useSpokenStorylines
+        : DEFAULT_SETUP_CONFIG.useSpokenStorylines,
+    useForeverLootSparkles:
+      typeof raw?.useForeverLootSparkles === 'boolean'
+        ? raw.useForeverLootSparkles
+        : DEFAULT_SETUP_CONFIG.useForeverLootSparkles,
+    useManners:
+      typeof raw?.useManners === 'boolean'
+        ? raw.useManners
+        : DEFAULT_SETUP_CONFIG.useManners,
+    sealTracker:
+      raw?.sealTracker === 'unsealed-wrath' || raw?.sealTracker === 'built-in-only'
+        ? raw.sealTracker
+        : DEFAULT_SETUP_CONFIG.sealTracker,
+  };
 }
 
 export function useChronicleProgress() {
@@ -19,14 +55,23 @@ export function useChronicleProgress() {
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<PersistedState>;
         return {
-          completedStepIds: Array.isArray(parsed.completedStepIds) ? parsed.completedStepIds : [],
-          revealedSpoilers: Array.isArray(parsed.revealedSpoilers) ? parsed.revealedSpoilers : [],
+          completedStepIds: Array.isArray(parsed.completedStepIds)
+            ? parsed.completedStepIds
+            : [],
+          revealedSpoilers: Array.isArray(parsed.revealedSpoilers)
+            ? parsed.revealedSpoilers
+            : [],
+          setupConfig: sanitizeSetupConfig(parsed.setupConfig),
         };
       }
     } catch {
       // Ignore storage errors
     }
-    return { completedStepIds: [], revealedSpoilers: [] };
+    return {
+      completedStepIds: [],
+      revealedSpoilers: [],
+      setupConfig: DEFAULT_SETUP_CONFIG,
+    };
   });
 
   useEffect(() => {
@@ -61,6 +106,20 @@ export function useChronicleProgress() {
     setState((prev) => ({
       ...prev,
       revealedSpoilers: prev.revealedSpoilers.filter((id) => id !== bracketId),
+    }));
+  };
+
+  const updateSetupConfig = (patch: Partial<SetupProfileConfig>) => {
+    setState((prev) => ({
+      ...prev,
+      setupConfig: sanitizeSetupConfig({ ...prev.setupConfig, ...patch }),
+    }));
+  };
+
+  const resetSetupConfig = () => {
+    setState((prev) => ({
+      ...prev,
+      setupConfig: DEFAULT_SETUP_CONFIG,
     }));
   };
 
@@ -101,6 +160,17 @@ export function useChronicleProgress() {
     };
   }, [state.completedStepIds]);
 
+  const overviewFeed = useMemo(
+    () =>
+      computeOverviewCompletionFeed(
+        completionistBrackets,
+        activeBracket,
+        state.completedStepIds,
+        state.setupConfig
+      ),
+    [activeBracket, state.completedStepIds, state.setupConfig]
+  );
+
   return {
     activePage,
     setActivePage,
@@ -108,11 +178,15 @@ export function useChronicleProgress() {
     setActiveBracket,
     completedStepIds: state.completedStepIds,
     revealedSpoilers: state.revealedSpoilers,
+    setupConfig: state.setupConfig,
     toggleStep,
     revealSpoilerBracket,
     reSealSpoilerBracket,
+    updateSetupConfig,
+    resetSetupConfig,
     jumpToBracketGuide,
     bracketSummaries,
     overallUnlockedStats,
+    overviewFeed,
   };
 }

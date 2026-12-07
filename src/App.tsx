@@ -15,12 +15,16 @@ export default function App() {
     setActiveBracket,
     completedStepIds,
     revealedSpoilers,
+    setupConfig,
     toggleStep,
     revealSpoilerBracket,
     reSealSpoilerBracket,
+    updateSetupConfig,
+    resetSetupConfig,
     jumpToBracketGuide,
     bracketSummaries,
     overallUnlockedStats,
+    overviewFeed,
   } = useChronicleProgress();
 
   const activeBracketObj =
@@ -43,12 +47,21 @@ export default function App() {
             bracketSummaries={bracketSummaries}
             overallUnlockedStats={overallUnlockedStats}
             activeBracket={activeBracket}
+            setupConfig={setupConfig}
+            overviewFeed={overviewFeed}
             onJumpToBracket={jumpToBracketGuide}
             onNavigatePage={setActivePage}
           />
         )}
 
-        {activePage === 'setup' && <SetupGuidePage />}
+        {activePage === 'setup' && (
+          <SetupGuidePage
+            setupConfig={setupConfig}
+            onUpdateSetupConfig={updateSetupConfig}
+            onResetSetupConfig={resetSetupConfig}
+            onNavigatePage={setActivePage}
+          />
+        )}
 
         {activePage === 'lore' && <WarcraftLorePage />}
 
@@ -63,6 +76,8 @@ export default function App() {
             onReSealSpoiler={reSealSpoilerBracket}
             bracketSummaries={bracketSummaries}
             overallUnlockedStats={overallUnlockedStats}
+            setupConfig={setupConfig}
+            onNavigatePage={setActivePage}
           />
         )}
       </main>
